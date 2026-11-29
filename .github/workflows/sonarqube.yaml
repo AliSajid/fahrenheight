@@ -30,6 +30,21 @@ jobs:
               with:
                   persist-credentials: false
                   fetch-depth: 0 # Shallow clones should be disabled for a better relevancy of analysis
+
+            - name: Install mise
+              uses: jdx/mise-action@b44d12e7d0d8ee7461bb893e1b1993500433185b # v5.2.7
+              with:
+                  install_args: --yes
+
+            - name: Install dependencies
+              run: mise run install
+
+            - name: Install Playwright browsers
+              run: pnpm exec playwright install --with-deps
+
+            - name: Run tests with coverage
+              run: mise run test-coverage
+
             - name: SonarQube Scan
               uses: SonarSource/sonarqube-scan-action@e805d875275f728fac1885b413934be6d7c63f65 # v8.4.1
               env:
