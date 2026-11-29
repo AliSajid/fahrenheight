@@ -64,7 +64,7 @@ describe('TemperatureGraph', async () => {
         // Should have multiple points for the ±20 degree range
         // With step=2, we should have 21 points per line * 2 lines = 42 circles
         // Plus 3 circles in the legend = 45 total
-        expect(circles.length).toBe(45)
+        expect(circles).toHaveLength(45)
     })
 
     it('handles celsius input correctly', async () => {
@@ -88,7 +88,7 @@ describe('TemperatureGraph', async () => {
 
         // 21 points * 2 lines; legend circles have no <title>
         const dataCircles = container.querySelectorAll('circle[role="img"]')
-        expect(dataCircles.length).toBe(42)
+        expect(dataCircles).toHaveLength(42)
 
         for (const circle of dataCircles) {
             const text = circle.querySelector('title')?.textContent ?? ''
