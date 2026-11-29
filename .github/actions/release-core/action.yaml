@@ -262,7 +262,7 @@ runs:
 
               # Verify tag exists locally
               if ! git rev-parse -q --verify "refs/tags/${VERSION}" >/dev/null; then
-                  echo "Error: Tag ${VERSION} not found locally"
+                  echo "Error: Tag ${VERSION} not found locally" | tee /dev/stderr
                   exit 1
               fi
 
@@ -271,7 +271,7 @@ runs:
                   echo "Pushing tag ${VERSION} to remote..."
                   git push origin "refs/tags/${VERSION}" \
                       "https://${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" || {
-                      echo "Error: Failed to push tag ${VERSION} to remote"
+                      echo "Error: Failed to push tag ${VERSION} to remote" | tee /dev/stderr
                       exit 1
                   }
               else
