@@ -2,9 +2,6 @@
 //
 // SPDX-License-Identifier: MIT
 
-import type { Icon as IconTypeLucide } from '@lucide/svelte'
+import type { Component } from 'svelte'
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-export type IconTypeSimpleIcons = any
-
-export type IconType = IconTypeLucide | IconTypeSimpleIcons
+export type IconType = Component<{ size?: number; class?: string }>
