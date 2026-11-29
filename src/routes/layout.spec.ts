@@ -29,7 +29,7 @@ describe('+layout.ts', () => {
             const exports = Object.keys(module)
 
             expect(exports).toContain('prerender')
-            expect(exports.length).toBe(1)
+            expect(exports).toHaveLength(1)
         })
     })
 })

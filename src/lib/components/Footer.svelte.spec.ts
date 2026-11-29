@@ -47,7 +47,7 @@ describe('Footer.svelte', () => {
             }
 
             const bullets = await page.getByText('•').elements()
-            expect(bullets.length).toBe(3) // 3 bullets for 4 technologies
+            expect(bullets).toHaveLength(3) // 3 bullets for 4 technologies
         })
     })
 
