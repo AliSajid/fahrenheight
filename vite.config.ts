@@ -10,7 +10,7 @@ import tailwindcss from '@tailwindcss/vite'
 import { defineConfig } from 'vitest/config'
 import { sveltekit } from '@sveltejs/kit/vite'
 import { playwright } from '@vitest/browser-playwright'
-import { env } from 'process'
+import { env } from 'node:process'
 
 export default defineConfig({
     plugins: [
