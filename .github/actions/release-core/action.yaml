@@ -259,19 +259,19 @@ runs:
 
               VERSION="${STEPS_VERSION_VERSION}"
               RELEASE_NAME="${STEPS_VERSION_RELEASE_NAME}"
+              REMOTE_URL="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
 
               # Verify tag exists locally
               if ! git rev-parse -q --verify "refs/tags/${VERSION}" >/dev/null; then
-                  echo "Error: Tag ${VERSION} not found locally" | tee /dev/stderr
+                  echo "Error: Tag ${VERSION} not found locally" >&2
                   exit 1
               fi
 
               # Push tag to remote (idempotent: skip if already exists)
-              if ! git ls-remote --tags origin "refs/tags/${VERSION}" | grep -q "${VERSION}"; then
+              if ! git ls-remote --exit-code --tags "${REMOTE_URL}" "refs/tags/${VERSION}" >/dev/null 2>&1; then
                   echo "Pushing tag ${VERSION} to remote..."
-                  git push origin "refs/tags/${VERSION}" \
-                      "https://${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" || {
-                      echo "Error: Failed to push tag ${VERSION} to remote" | tee /dev/stderr
+                  git push "${REMOTE_URL}" "refs/tags/${VERSION}" || {
+                      echo "Error: Failed to push tag ${VERSION} to remote" >&2
                       exit 1
                   }
               else
