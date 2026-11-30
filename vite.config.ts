@@ -12,6 +12,10 @@ import { sveltekit } from '@sveltejs/kit/vite'
 import { playwright } from '@vitest/browser-playwright'
 import { env } from 'node:process'
 
+// Headless on CI (no X server on runners); headed locally for debugging
+const isCI =
+    env.CI === 'true' || env.CI === '1' || env.GITHUB_ACTIONS === 'true'
+
 export default defineConfig({
     plugins: [
         tailwindcss(),
@@ -58,7 +62,7 @@ export default defineConfig({
                     browser: {
                         enabled: true,
                         provider: playwright(),
-                        headless: env.CI === 'true' || false,
+                        headless: isCI,
                         instances: [
                             { browser: 'chromium' },
                             { browser: 'webkit', headless: true },
